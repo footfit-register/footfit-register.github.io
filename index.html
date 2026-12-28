@@ -348,7 +348,7 @@ main{max-width:560px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:18px}
 label.f{font-size:14px} .help{font-size:13px;color:var(--mute)}
 .tick{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:14.5px;line-height:1.5} .tick input{appearance:auto;width:22px!important;height:22px!important;padding:0!important;accent-color:var(--sun);margin-top:1px}
 fieldset{border:0;padding:0;min-width:0;display:grid;gap:10px} legend{font-size:14px;color:var(--mute);padding:0;margin-bottom:8px}
-.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;max-height:262px;overflow-y:auto;border:1.5px solid var(--line);border-radius:12px;padding:10px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;border:1.5px solid var(--line);border-radius:12px;padding:10px}
 .nums button{height:46px;border-radius:9px;background:#1a1a1a;text-align:center;font:800 18px/1 var(--display)} .nums .on{background:var(--sun);color:#000} .nums button:disabled{background:none;color:#777;text-decoration:line-through;cursor:default}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px} .two button{min-height:48px;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-weight:600;padding:6px} .two .on{background:var(--sun);color:#000;border-color:var(--sun)}
 .photo{display:flex;align-items:center;gap:16px;cursor:pointer;position:relative} .photo img,.photo .ph{width:108px;height:108px;border-radius:16px;object-fit:cover;flex:none;background:#1a1a1a;display:grid;place-items:center;color:var(--sun)} .photo.logo img{object-fit:contain} .photo input{position:absolute;opacity:0;width:1px!important;height:1px!important} .photo:focus-within{outline:3px solid var(--sun);outline-offset:4px;border-radius:16px}
@@ -356,14 +356,17 @@ fieldset{border:0;padding:0;min-width:0;display:grid;gap:10px} legend{font-size:
 .link{font-size:13px;color:var(--mute);overflow-wrap:anywhere;direction:ltr;text-align:start;border:1px dashed var(--line);border-radius:10px;padding:10px}
 .note{border-inline-start:4px solid var(--sun);padding:4px 14px} a.btn{text-decoration:none;color:inherit} a.btn.y{color:#000}
 .bad:empty{display:none}
+#crop{border:0;padding:20px 16px;margin:auto;width:min(100vw,460px);max-width:none;max-height:none;background:#0d0d0d;color:var(--ink);border-radius:20px} #crop::backdrop{background:rgba(0,0,0,.85)} #crop[open]{display:grid;gap:14px}
+#crop canvas{width:min(100%,56vh);aspect-ratio:1;margin:0 auto;display:block;border-radius:16.5%;background:#1a1a1a;touch-action:none;cursor:grab} #crop input{width:100%;accent-color:var(--sun);height:32px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><img src="data:image/webp;base64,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" alt=""><img class="word" src="data:image/webp;base64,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" alt="FootFit"><span class="t" id="tt"></span><button class="lang" id="lang"></button></div></header>
 <main id="main"></main>
+<dialog id="crop"></dialog>
 <script>
-/* Three links, nothing without one: #a= the branch admins' shared link, where they make a link for each captain; #c= the captain's own
-   link, good for one team; #t= the team's link for its players. Rules: server/008-register.sql. */
+/* Two links, nothing without one: #a= the branch admins' shared link, where they make a link for each team; #c= the team's own link: the
+   captain makes the team with it, then sends the same link to the players, and it works until the tournament starts. #t= an older team link. Rules: server/008-register.sql. */
 const SB = {"url": "https://hhymuthhxfwkjawqsjle.supabase.co", "key": "sb_publishable_3h2Q2jRW4Ln5oLeV7LuneQ_gK--e_FE"};
 const $ = s => document.querySelector(s), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let LANG = 'en'; try { if (localStorage.ffLang === 'ar') LANG = 'ar'; } catch {}
@@ -375,28 +378,38 @@ const AR = {
   'Captain’s full name': 'اسم الكابتن بالكامل', 'Captain’s mobile': 'موبايل الكابتن', 
   'Create the team': 'اعمل الفريق', 'Saving…': 'بيحفظ…', 'All 24 places are taken. A new team joins the waiting list.': 'الـ24 مكان اتملوا. أي فريق جديد هيدخل قائمة الانتظار.',
   'Registration is through your FootFit branch': 'التسجيل من خلال فرع FootFit بتاعك', 'Ask the admin at your branch to send you the link for your team.': 'اطلب من أدمن الفرع يبعتلك لينك فريقك.',
-  'This link is not correct or was cancelled. Ask your branch admin for a new one.': 'اللينك مش صحيح أو اتلغى. اطلب من أدمن الفرع لينك جديد.', 'This link was already used': 'اللينك ده اتستخدم قبل كده', 'It makes one team only. Open it on the phone that made the team, or ask your branch admin.': 'اللينك بيعمل فريق واحد بس. افتحه من الموبايل اللي عمل الفريق، أو كلم أدمن الفرع.',
-  'Write your team name. You then get a link to send to your players, and each one adds their own name, number and photo.': 'اكتب اسم فريقك. بعدها هيطلعلك لينك تبعته للاعيبة، وكل واحد يكتب اسمه ويختار رقمه ويرفع صورته.',
-  'This admin link has changed. Ask the organisers for the new one.': 'لينك الأدمنز اتغيّر. اطلب الجديد من المنظمين.', 'Branch admins': 'أدمنز الفروع', 'Make a link for each captain. Each link makes one team only.': 'اعمل لينك لكل كابتن. كل لينك بيعمل فريق واحد بس.', 'The link is ready': 'اللينك جاهز', 'Send to the captain on WhatsApp': 'ابعته للكابتن على واتساب', 'Make a link for another captain': 'اعمل لينك لكابتن تاني',
-  'Branch': 'الفرع', 'If the captain is under 18, write a parent’s mobile.': 'لو الكابتن أقل من 18 سنة، اكتب موبايل ولي أمره.', 'Make the link': 'اعمل اللينك', 'Links made on this phone': 'اللينكات اللي اتعملت من الموبايل ده', 'No team yet': 'لسه ما عملش الفريق', 'Registering': 'بيسجّلوا', 'Approved': 'اتوافق عليه', 'Not accepted': 'اترفض', 'Send again': 'ابعته تاني', 'Write the branch name.': 'اكتب اسم الفرع.', 'Write the captain’s first and last name.': 'اكتب اسم الكابتن الأول والأخير.',
+  'This link is not correct or was cancelled. Ask your branch admin for a new one.': 'اللينك مش صحيح أو اتلغى. اطلب من أدمن الفرع لينك جديد.',
+ 
+  'This admin link has changed. Ask the organisers for the new one.': 'لينك الأدمنز اتغيّر. اطلب الجديد من المنظمين.', 'Branch admins': 'أدمنز الفروع', 'The link is ready': 'اللينك جاهز', 'Send to the captain on WhatsApp': 'ابعته للكابتن على واتساب', 'Make a link for another captain': 'اعمل لينك لكابتن تاني',
+  'Branch': 'الفرع', 'If the captain is under 18, write a parent’s mobile.': 'لو الكابتن أقل من 18 سنة، اكتب موبايل ولي أمره.', 'Make the link': 'اعمل اللينك', 'Links made on this phone': 'اللينكات اللي اتعملت من الموبايل ده', 'No team yet': 'لسه ما عملش الفريق', 'Registering': 'بيسجّلوا', 'Approved': 'اتوافق عليه', 'Not accepted': 'اترفض', 'Send again': 'ابعته تاني', 'Write the captain’s first and last name.': 'اكتب اسم الكابتن الأول والأخير.',
+  'This team was removed. Ask your branch admin for a new link.': 'الفريق ده اتشال. اطلب من أدمن الفرع لينك جديد.', 'Write your team name, then send this same link to your players. Each one adds their own details.': 'اكتب اسم فريقك، وبعدها ابعت نفس اللينك ده للاعيبة، وكل واحد يسجّل بياناته.',
+  'Only the captain does this step. If you are a player, wait until your captain makes the team, then open the link again.': 'الخطوة دي للكابتن بس. لو إنت لاعب، استنى الكابتن يعمل الفريق وبعدين افتح اللينك تاني.',
+  'Make a link for each team and send it to its captain.': 'اعمل لينك لكل فريق وابعته للكابتن بتاعه.', 'Choose the branch': 'اختار الفرع', 'Choose the branch.': 'اختار الفرع.',
+  'Your mobile': 'موبايلك', 'Only the organisers see it. It also opens your details from another phone.': 'المنظمين بس اللي بيشوفوه. وبيفتحلك بياناتك لو دخلت من موبايل تاني.', 'Number 1 is the goalkeeper. Crossed-out numbers are taken.': 'رقم 1 لحارس المرمى. الأرقام المشطوبة محجوزة.', 'Shirt size': 'مقاس التيشيرت',
+  'I agree that my name, number and photo appear in the FootFit app, which anyone can open. If I am under 18, my parent agrees too.': 'موافق إن اسمي ورقمي وصورتي يظهروا في تطبيق FootFit اللي أي حد يقدر يفتحه. ولو أنا أقل من 18 سنة، ولي أمري موافق كمان.',
+  'Change the team': 'عدّل الفريق', 'Change the team name or logo': 'عدّل اسم الفريق أو اللوجو', 'Open my details': 'افتح بياناتي', 'The mobile you registered with': 'الموبايل اللي سجّلت بيه', 'Already registered from another phone? Open my details': 'سجّلت قبل كده من موبايل تاني؟ افتح بياناتي',
+  'The tournament has started, so the team can’t be changed now.': 'البطولة بدأت، فالفريق مش هينفع يتعدّل دلوقتي.', 'Approved ✓ You can still change your details. The organisers check a change before it shows in the app.': 'اتوافق على الفريق ✓ لسه تقدر تعدّل بياناتك، والمنظمين بيراجعوا التعديل قبل ما يظهر في التطبيق.',
+  'This link works for changes until': 'اللينك ده شغال للتعديل لحد', 'You are the captain, so you can also remove a player from the list below.': 'إنت الكابتن، فتقدر كمان تشيل لاعب من القايمة اللي تحت.',
+  'Too many tries. Try again in an hour.': 'محاولات كتير. جرّب تاني بعد ساعة.', 'This mobile is not registered in this team.': 'الموبايل ده مش متسجّل في الفريق ده.', 'Choose your shirt size.': 'اختار مقاس التيشيرت.', 'Tick the box to continue.': 'علّم على المربع عشان تكمل.', 'This link already made a team. Open it again.': 'اللينك ده اتعمل بيه فريق. افتحه تاني.',
+  'Move or zoom the photo': 'حرّك الصورة أو كبّرها', 'Place your photo': 'ظبّط صورتك', 'This is how it appears in the app. Drag to move it, and zoom with two fingers or the bar.': 'هتظهر في التطبيق كده بالظبط. حرّكها بصباعك، وكبّرها بصباعين أو بالشريط.', 'Zoom': 'تكبير', 'Use this photo': 'استخدم الصورة دي',
   'Your team': 'فريقك', 'This team link is not correct. Ask your captain to send it again.': 'لينك الفريق مش صحيح. اطلب من الكابتن يبعته تاني.',
-  'Send this link to your players': 'ابعت اللينك ده للاعيبة', 'Send on WhatsApp': 'ابعت على واتساب', 'Copy the link': 'انسخ اللينك', 'Copied ✓': 'اتنسخ ✓', 'You are the captain on this phone. Keep using this phone to remove a player.': 'إنت الكابتن على الموبايل ده. استخدمه هو نفسه لو عايز تشيل لاعب.',
+  'Send this link to your players': 'ابعت اللينك ده للاعيبة', 'Send on WhatsApp': 'ابعت على واتساب', 'Copy the link': 'انسخ اللينك', 'Copied ✓': 'اتنسخ ✓',
   'Players': 'اللاعيبة', 'No players yet.': 'لسه مفيش لاعيبة.', 'Captain': 'كابتن', 'Goalkeeper': 'حارس مرمى', 'Remove': 'شيل', 'Sure?': 'متأكد؟', 'You': 'إنت',
   'Add yourself to the team': 'سجّل نفسك في الفريق', 'Captain, you are a player too: add yourself first.': 'يا كابتن إنت لاعب كمان: سجّل نفسك الأول.', 'Your full name': 'اسمك بالكامل', 'First and last name, in English letters.': 'الاسم الأول والأخير، بحروف إنجليزي.',
-  'Your photo': 'صورتك', 'Your face, clear and alone in the picture.': 'وشك واضح ولوحدك في الصورة.', 'Shirt number': 'رقم التيشيرت', 'Crossed-out numbers are taken.': 'الأرقام المشطوبة محجوزة.', 'Your position': 'مركزك', 'Outfield player': 'لاعب ملعب',
-  'Your age': 'سنك', '18 or older': '18 سنة أو أكتر', 'Under 18': 'أقل من 18', 'Parent’s full name': 'اسم ولي الأمر بالكامل',
-  'I am a FootFit academy member with a valid subscription throughout the tournament.': 'أنا مشترك في أكاديمية FootFit واشتراكي ساري طول البطولة.',
-  'I agree that my name, number and photo appear in the FootFit app, which anyone can open.': 'موافق إن اسمي ورقمي وصورتي يظهروا في تطبيق FootFit اللي أي حد يقدر يفتحه.',
-  'I am the parent. I agree that the player takes part, and that the name, number and photo appear in the FootFit app, which anyone can open.': 'أنا ولي الأمر. موافق إن اللاعب يشارك، وإن اسمه ورقمه وصورته يظهروا في تطبيق FootFit اللي أي حد يقدر يفتحه.',
+  'Your photo': 'صورتك', 'Your face, clear and alone in the picture.': 'وشك واضح ولوحدك في الصورة.', 'Shirt number': 'رقم التيشيرت',
+ 
+ 
+ 
+ 
   'How we use your information': 'بنستخدم بياناتك إزاي', 'Register': 'سجّل', 'Save changes': 'احفظ التعديل', 'Cancel': 'إلغاء', 'Change my details': 'عدّل بياناتي', 'Remove me from the team': 'شيلني من الفريق', 'Add another player from this phone': 'سجّل لاعب تاني من الموبايل ده',
   'You are registered': 'اتسجّلت', 'The organisers check the team before it appears in the app.': 'المنظمين بيراجعوا الفريق قبل ما يظهر في التطبيق.', 'The team is complete.': 'الفريق اكتمل.',
-  'Approved by the organisers. To change something, contact them.': 'المنظمين وافقوا على الفريق. لو عايز تغيّر حاجة، كلمهم.', 'The organisers did not accept this team. Contact them to know why.': 'المنظمين ما قبلوش الفريق. كلمهم عشان تعرف السبب.',
+  'The organisers did not accept this team. Contact them to know why.': 'المنظمين ما قبلوش الفريق. كلمهم عشان تعرف السبب.',
   'This team is on the waiting list: the first 24 places are taken.': 'الفريق في قائمة الانتظار: أول 24 مكان اتملوا.',
-  'Write the team name in English letters.': 'اكتب اسم الفريق بحروف إنجليزي.', 'Write your first and last name in English letters.': 'اكتب الاسم الأول والأخير بحروف إنجليزي.', 'Write a correct Egyptian mobile number.': 'اكتب رقم موبايل مصري صحيح.', 'Add your photo.': 'حط صورتك.', 'Choose your shirt number.': 'اختار رقم التيشيرت.', 'Choose your age.': 'اختار سنك.', 'Write the parent’s first and last name.': 'اكتب اسم ولي الأمر الأول والأخير.', 'Tick both boxes to continue.': 'علّم على المربعين عشان تكمل.',
+  'Write the team name in English letters.': 'اكتب اسم الفريق بحروف إنجليزي.', 'Write your first and last name in English letters.': 'اكتب الاسم الأول والأخير بحروف إنجليزي.', 'Write a correct Egyptian mobile number.': 'اكتب رقم موبايل مصري صحيح.', 'Add your photo.': 'حط صورتك.', 'Choose your shirt number.': 'اختار رقم التيشيرت.',
   'This picture did not open. Try a JPG or PNG picture.': 'الصورة ما فتحتش. جرّب صورة JPG أو PNG.', 'Another team has this name.': 'فيه فريق تاني بنفس الاسم.', 'This mobile already has a team.': 'الموبايل ده عليه فريق متسجّل قبل كده.', 'Registration is full.': 'التسجيل اكتمل.', 'Someone has just taken this number. Choose another.': 'حد لسه واخد الرقم ده. اختار رقم تاني.', 'The team can’t be changed now.': 'الفريق مش هينفع يتعدّل دلوقتي.', 'Not saved. Try again.': 'ما اتحفظش. جرّب تاني.',
 };
 const t = s => LANG === 'ar' ? AR[s] || s : s;
-const RED = { closed: 'Registration is closed.', 'name used': 'Another team has this name.', 'phone used': 'This mobile already has a team.', 'not admin': 'This admin link has changed. Ask the organisers for the new one.', 'invite used': 'This link was already used', 'no invite': 'This link is not correct or was cancelled. Ask your branch admin for a new one.', full: 'Registration is full.', 'team full': 'The team is complete.', 'number taken': 'Someone has just taken this number. Choose another.', locked: 'The team can’t be changed now.', 'not yours': 'The team can’t be changed now.', 'no team': 'This team link is not correct. Ask your captain to send it again.', offline: 'No connection. Check your internet and try again.' };
+const RED = { closed: 'Registration is closed.', 'name used': 'Another team has this name.', 'phone used': 'This mobile already has a team.', 'not admin': 'This admin link has changed. Ask the organisers for the new one.', 'invite used': 'This link already made a team. Open it again.', 'no invite': 'This link is not correct or was cancelled. Ask your branch admin for a new one.', full: 'Registration is full.', 'team full': 'The team is complete.', 'number taken': 'Someone has just taken this number. Choose another.', locked: 'The team can’t be changed now.', 'not yours': 'The team can’t be changed now.', 'no team': 'This team link is not correct. Ask your captain to send it again.', offline: 'No connection. Check your internet and try again.' };
 async function rpc(fn, body = {}) {
   let r;
   try { r = await fetch(`${SB.url}/rest/v1/rpc/${fn}`, { method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(30000), headers: { apikey: SB.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); } catch { throw Error('offline'); }
@@ -405,10 +418,11 @@ async function rpc(fn, body = {}) {
   return out;
 }
 // This phone's keys: the teams it made and the players it added.
-let mine = { teams: {}, players: {}, used: {}, sent: [] }; try { mine = { ...mine, ...JSON.parse(localStorage.ffReg || '{}') }; } catch {}
+let mine = { teams: {}, players: {}, sent: [] }; try { mine = { ...mine, ...JSON.parse(localStorage.ffReg || '{}') }; } catch {}
 const keep = () => { try { localStorage.ffReg = JSON.stringify(mine); } catch {} };
-const at = k => (new RegExp(`^#${k}=(\\w{32})$`).exec(location.hash) || [])[1] || (location.hash.startsWith(`#${k}=`) ? 'x' : ''), code = () => at('t'), inv = () => at('c'), adm = () => at('a');
-const url = h => location.origin + location.pathname + h, link = () => made && adm() ? url('#c=' + made.token) : url('#t=' + code());
+const at = k => (new RegExp(`^#${k}=(\\w{32})$`).exec(location.hash) || [])[1] || (location.hash.startsWith(`#${k}=`) ? 'x' : ''), code = () => at('t') || via, inv = () => at('c'), adm = () => at('a');
+const url = h => location.origin + location.pathname + h, link = () => made && adm() ? url('#c=' + made.token) : url(inv() ? '#c=' + inv() : '#t=' + code());
+let via = '';   // the team that this #c= link opens
 let made = null, sent = [];   // the branch admin's newest link, and the links made on this phone
 let info = null, team, down = false, busy = false, err = '', edit = null, sure = '', draft = {}, copied = false;   // edit: 'new' or one of this phone's players
 const myPlayers = () => (mine.players[code()] || []).filter(p => team.players.some(x => x.id === p.id));
@@ -416,8 +430,10 @@ const bossKey = () => mine.teams[code()]?.key || null;
 
 const CAM = '<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.500"/></svg>';
 const inp = (k, label, help, more) => `<label class="f">${t(label)}<input data-k="${k}" value="${esc(draft[k])}" ${more}>${help ? `<span class="help">${t(help)}</span>` : ''}</label>`;
-const pic = (k, label, help) => `<div><p class="help" style="font-size:14px;margin-bottom:8px">${t(label)}</p><label class="photo ${k}">${draft[k] ? `<img src="${esc(draft[k])}" alt="">` : `<span class="ph">${CAM}</span>`}<span><b>${t(draft[k] ? 'Change the picture' : 'Choose a picture')}</b>${help ? `<br><span class="help">${t(help)}</span>` : ''}</span><input type="file" accept="image/*" data-pic="${k}" aria-label="${t(label)}"></label></div>`;
-const two = (k, label, opts) => `<fieldset><legend>${t(label)}</legend><div class="two">${opts.map(([v, n]) => `<button type="button" data-set="${k}" data-v="${v}" class="${draft[k] === v ? 'on' : ''}" aria-pressed="${draft[k] === v}">${t(n)}</button>`).join('')}</div></fieldset>`;
+const pic = (k, label, help) => `<div><p class="help" style="font-size:14px;margin-bottom:8px">${t(label)}</p><label class="photo ${k}">${draft[k] ? `<img src="${esc(draft[k])}" alt="">` : `<span class="ph">${CAM}</span>`}<span><b>${t(draft[k] ? 'Change the picture' : 'Choose a picture')}</b>${help ? `<br><span class="help">${t(help)}</span>` : ''}</span><input type="file" accept="image/*" data-pic="${k}" aria-label="${t(label)}"></label>${k === 'photo' && draft[k] ? `<button type="button" class="btn o w" style="margin-top:10px" data-act="adjust">${t('Move or zoom the photo')}</button>` : ''}</div>`;
+const BRANCHES = ['Maadi', 'Almaza', 'Zayed', 'October', 'Up Town', 'District 5', 'El Shorouk City', 'Tagmo3', 'Nile Club', 'Alexandria'], NUMS = [1, 4, 5, 7, 8, 9, 10, 11], SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+const pick = (k, label, opts, taken, help) => `<fieldset><legend>${t(label)}</legend><div class="nums" dir="ltr">${opts.map(v => `<button type="button" data-set="${k}" data-v="${v}" class="${draft[k] === v ? 'on' : ''}" aria-pressed="${draft[k] === v}" ${taken?.has(v) ? 'disabled' : ''}>${v}</button>`).join('')}</div>${help ? `<span class="help">${t(help)}</span>` : ''}</fieldset>`;
+const TEL = 'type="tel" inputmode="tel" maxlength="16" dir="ltr" placeholder="01"';
 const tick = (k, text) => `<label class="tick"><input type="checkbox" data-k="${k}" ${draft[k] ? 'checked' : ''}><span>${t(text)}</span></label>`;
 const priv = () => `<p class="sm"><a href="https://footfittour.github.io/privacy${LANG === 'ar' ? '-ar' : ''}.html" target="_blank" rel="noopener" style="color:var(--sun)">${t('How we use your information')}</a></p>`;
 const save = (label, act = 'player') => `<p class="bad" role="alert" id="err">${t(err)}</p><button class="btn y w" data-act="${act}" ${busy ? 'disabled' : ''}>${t(busy ? 'Saving…' : label)}</button>`;
@@ -429,43 +445,47 @@ function pHome() {
 }
 function pInvite() {
   if (!info.captain) return `<div class="empty">${t('This link is not correct or was cancelled. Ask your branch admin for a new one.')}</div>`;
-  if (info.used) return `<div class="empty"><h2>${t('This link was already used')}</h2><p>${t('It makes one team only. Open it on the phone that made the team, or ask your branch admin.')}</p></div>`;
+  if (info.used) return `<div class="empty">${t('This team was removed. Ask your branch admin for a new link.')}</div>`;
   if (!info.open) return shut();
-  return `<div><h1 style="font-size:32px">${t('Register your team')}</h1><p class="mute" style="margin-top:8px">${t('Captain')}: <b style="color:var(--ink)"><bdi>${esc(info.captain)}</bdi></b> · <bdi>${esc(info.branch)}</bdi></p><p class="mute" style="margin-top:8px">${t('Write your team name. You then get a link to send to your players, and each one adds their own name, number and photo.')}</p></div>
+  return `<div><h1 style="font-size:32px">${t('Register your team')}</h1><p class="mute" style="margin-top:8px">${t('Captain')}: <b style="color:var(--ink)"><bdi>${esc(info.captain)}</bdi></b> · <bdi>${esc(info.branch)}</bdi></p><p class="mute" style="margin-top:8px">${t('Write your team name, then send this same link to your players. Each one adds their own details.')}</p></div><p class="note">${t('Only the captain does this step. If you are a player, wait until your captain makes the team, then open the link again.')}</p>
     ${info.teams >= info.places ? `<p class="note">${t('All 24 places are taken. A new team joins the waiting list.')}</p>` : ''}
     <section class="panel">${inp('team', 'Team name', 'In English letters, as it should appear in the app.', 'maxlength="28" dir="ltr" autocomplete="off"')}${pic('logo', 'Team logo (optional)', '')}${priv()}${save('Create the team', 'team')}</section>`;
 }
 const wa = (phone, text) => `https://wa.me/${phone ? '2' + esc(phone) : ''}?text=${encodeURIComponent(text)}`;
-const invText = (name, token) => LANG === 'ar' ? `أهلًا كابتن ${name}، ده لينك تسجيل فريقك في بطولة FootFit. اللينك لفريقك إنت بس، ما تبعتوش لحد:\n${url('#c=' + token)}` : `Hello captain ${name}, this link registers your team for the FootFit tournament. It is for your team only, please don’t forward it:\n${url('#c=' + token)}`;
+const invText = (name, token) => LANG === 'ar' ? `أهلًا كابتن ${name}، ده لينك فريقك في بطولة FootFit.\n1. افتحه واكتب اسم الفريق وسجّل نفسك.\n2. ابعت نفس اللينك للاعيبة فريقك بس، وكل واحد يسجّل بياناته.\nاللينك شغال لأي تعديل لحد ما البطولة تبدأ:\n${url('#c=' + token)}` : `Hello captain ${name}, this is your team’s link for the FootFit tournament.\n1. Open it, write the team name and add yourself.\n2. Send the same link to your own players only, and each one adds their details.\nIt works for any change until the tournament starts:\n${url('#c=' + token)}`;
 function pAdmin() {
   if (!info.ok) return `<div class="empty">${t('This admin link has changed. Ask the organisers for the new one.')}</div>`;
   const state = x => !x.used ? 'No team yet' : x.status === 'approved' ? 'Approved' : x.status === 'rejected' ? 'Not accepted' : 'Registering';
-  return `<div><h1 style="font-size:32px">${t('Branch admins')}</h1><p class="mute" style="margin-top:8px">${t('Make a link for each captain. Each link makes one team only.')}</p></div>
+  return `<div><h1 style="font-size:32px">${t('Branch admins')}</h1><p class="mute" style="margin-top:8px">${t('Make a link for each team and send it to its captain.')}</p></div>
     ${!info.open ? shut() : made ? `<section class="panel"><h2>${t('The link is ready')} ✓</h2><p><bdi>${esc(made.captain)}</bdi></p><a class="btn y w" target="_blank" rel="noopener" href="${wa(made.phone, invText(made.captain, made.token))}">${t('Send to the captain on WhatsApp')}</a><div class="link">${esc(link())}</div><button class="btn o w" data-act="copy">${t(copied ? 'Copied ✓' : 'Copy the link')}</button><button class="btn o w" data-act="next">${t('Make a link for another captain')}</button></section>`
-      : `<section class="panel">${inp('branch', 'Branch', '', 'maxlength="40" autocomplete="off" list="brs"')}<datalist id="brs">${info.branches.map(b => `<option value="${esc(b)}">`).join('')}</datalist>${inp('captain', 'Captain’s full name', '', 'maxlength="40" autocomplete="off"')}${inp('phone', 'Captain’s mobile', 'If the captain is under 18, write a parent’s mobile.', 'type="tel" inputmode="tel" maxlength="16" dir="ltr" autocomplete="off" placeholder="01"')}${save('Make the link', 'invite')}</section>`}
-    ${sent.length ? `<section class="rlist"><h2>${t('Links made on this phone')}</h2>${sent.map(x => `<div class="row"><div class="sp"><b><bdi>${esc(x.name || x.captain)}</bdi></b><div class="mute sm">${x.name ? `<bdi>${esc(x.captain)}</bdi> · ` : ''}<bdi>${esc(x.branch)}</bdi>${x.used ? ` · ${t('Players')} <span class="num">${x.players}</span>` : ''}</div><div class="sm" style="color:${x.used ? 'var(--green)' : 'var(--sun)'}">${t(state(x))}</div></div>${x.used ? '' : `<a class="btn o" target="_blank" rel="noopener" href="${wa(x.phone, invText(x.captain, x.token))}">${t('Send again')}</a>`}</div>`).join('')}</section>` : ''}`;
+      : `<section class="panel"><label class="f">${t('Branch')}<select data-k="branch"><option value="">${t('Choose the branch')}</option>${BRANCHES.map(b => `<option ${draft.branch === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label>${inp('captain', 'Captain’s full name', '', 'maxlength="40" autocomplete="off"')}${inp('phone', 'Captain’s mobile', 'If the captain is under 18, write a parent’s mobile.', TEL + ' autocomplete="off"')}${save('Make the link', 'invite')}</section>`}
+    ${sent.length ? `<section class="rlist"><h2>${t('Links made on this phone')}</h2>${sent.map(x => `<div class="row"><div class="sp"><b><bdi>${esc(x.name || x.captain)}</bdi></b><div class="mute sm">${x.name ? `<bdi>${esc(x.captain)}</bdi> · ` : ''}<bdi>${esc(x.branch)}</bdi>${x.used ? ` · ${t('Players')} <span class="num">${x.players}</span>` : ''}</div><div class="sm" style="color:${x.used ? 'var(--green)' : 'var(--sun)'}">${t(state(x))}</div></div>${x.status === 'rejected' ? '' : `<a class="btn o" target="_blank" rel="noopener" href="${wa(x.phone, invText(x.captain, x.token))}">${t('Send again')}</a>`}</div>`).join('')}</section>` : ''}`;
 }
 function pForm() {
-  const self = edit !== 'new' && team.players.find(p => p.id === edit.id), taken = new Set(team.players.filter(p => p !== self).map(p => p.n)), kid = draft.age === 'kid';
+  const self = edit !== 'new' && team.players.find(p => p.id === edit.id), taken = new Set(team.players.filter(p => p !== self).map(p => p.n));
   return `<section class="panel" id="form"><h2>${t(self ? 'Change my details' : 'Add yourself to the team')}</h2>${!self && bossKey() && !team.players.some(p => p.cap) ? `<p class="note">${t('Captain, you are a player too: add yourself first.')}</p>` : ''}
-    ${inp('name', 'Your full name', 'First and last name, in English letters.', 'maxlength="30" dir="ltr" autocomplete="off"')}${pic('photo', 'Your photo', 'Your face, clear and alone in the picture.')}
-    <fieldset><legend>${t('Shirt number')}</legend><div class="nums" dir="ltr">${Array.from({ length: 99 }, (_, i) => i + 1).map(n => `<button type="button" data-set="n" data-v="${n}" class="${draft.n === n ? 'on' : ''}" aria-pressed="${draft.n === n}" ${taken.has(n) ? 'disabled' : ''}>${n}</button>`).join('')}</div><span class="help">${t('Crossed-out numbers are taken.')}</span></fieldset>
-    ${two('pos', 'Your position', [['out', 'Outfield player'], ['gk', 'Goalkeeper']])}${two('age', 'Your age', [['adult', '18 or older'], ['kid', 'Under 18']])}${kid ? inp('guardian', 'Parent’s full name', '', 'maxlength="40" autocomplete="off"') : ''}
-    ${tick('member', 'I am a FootFit academy member with a valid subscription throughout the tournament.')}${tick('agree', kid ? 'I am the parent. I agree that the player takes part, and that the name, number and photo appear in the FootFit app, which anyone can open.' : 'I agree that my name, number and photo appear in the FootFit app, which anyone can open.')}
+    ${inp('name', 'Your full name', 'First and last name, in English letters.', 'maxlength="30" dir="ltr" autocomplete="off"')}${inp('phone', 'Your mobile', 'Only the organisers see it. It also opens your details from another phone.', TEL + ' autocomplete="tel"')}
+    ${pick('n', 'Shirt number', NUMS, taken, 'Number 1 is the goalkeeper. Crossed-out numbers are taken.')}${pick('size', 'Shirt size', SIZES)}${pic('photo', 'Your photo', 'Your face, clear and alone in the picture.')}
+    ${tick('agree', 'I agree that my name, number and photo appear in the FootFit app, which anyone can open. If I am under 18, my parent agrees too.')}
     ${priv()}${save(self ? 'Save changes' : 'Register')}${self || myPlayers().length ? `<button class="btn o w" data-act="cancel">${t('Cancel')}</button>` : ''}</section>`;
 }
+const pTeamForm = () => `<section class="panel" id="form"><h2>${t('Change the team')}</h2>${inp('team', 'Team name', 'In English letters, as it should appear in the app.', 'maxlength="28" dir="ltr" autocomplete="off"')}${pic('logo', 'Team logo (optional)', '')}${save('Save changes', 'teamsave')}<button class="btn o w" data-act="cancel">${t('Cancel')}</button></section>`;
+// The same person on another phone: the mobile they registered with opens their own entry.
+const pClaim = () => edit === 'claim' ? `<section class="panel" id="form"><h2>${t('Open my details')}</h2>${inp('claim', 'The mobile you registered with', '', TEL + ' autocomplete="tel"')}${save('Open my details', 'claim')}<button class="btn o w" data-act="cancel">${t('Cancel')}</button></section>` : `<button class="btn o w" data-act="claimopen">${t('Already registered from another phone? Open my details')}</button>`;
+const lastDay = () => { const [d, h] = (team.until || '').split(' '); return d ? `${new Date(d + 'T12:00').toLocaleDateString(LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long' })}${LANG === 'ar' ? '، الساعة ' : ', '}${h}` : ''; };
 function pTeam() {
   if (!team) return `<div class="empty">${t('This team link is not correct. Ask your captain to send it again.')}</div>`;
-  const can = team.open && team.status === 'new', boss = team.boss, me = myPlayers(), full = team.players.length >= team.max;
-  const state = team.status === 'approved' ? 'Approved by the organisers. To change something, contact them.' : team.status === 'rejected' ? 'The organisers did not accept this team. Contact them to know why.' : !team.open ? 'Registration is closed.' : team.waiting ? 'This team is on the waiting list: the first 24 places are taken.' : '';
+  const can = team.open && team.status !== 'rejected', boss = team.boss, me = myPlayers(), full = team.players.length >= team.max;
+  const state = team.status === 'rejected' ? 'The organisers did not accept this team. Contact them to know why.' : !team.open ? 'The tournament has started, so the team can’t be changed now.' : team.status === 'approved' ? 'Approved ✓ You can still change your details. The organisers check a change before it shows in the app.' : team.waiting ? 'This team is on the waiting list: the first 24 places are taken.' : '';
   const row = p => { const own = me.some(x => x.id === p.id); return `<div class="row"><span class="no num">${p.n}</span><div class="sp"><b><bdi>${esc(p.name)}</bdi></b><div class="mute sm">${[own && 'You', p.cap && 'Captain', p.gk && 'Goalkeeper'].filter(Boolean).map(t).join(' · ')}</div></div>${can && boss && !own ? `<button class="btn o" data-act="drop" data-id="${p.id}">${t(sure === p.id ? 'Sure?' : 'Remove')}</button>` : ''}</div>`; };
-  const msg = LANG === 'ar' ? `سجّل اسمك ورقمك وصورتك في فريق ${team.name} لبطولة FootFit:\n${link()}` : `Add your name, number and photo to ${team.name} for the FootFit tournament:\n${link()}`;
+  const msg = LANG === 'ar' ? `سجّل بياناتك في فريق ${team.name} لبطولة FootFit (الاسم والموبايل والرقم والمقاس والصورة). نفس اللينك لأي تعديل لحد ما البطولة تبدأ:\n${link()}` : `Add your details to ${team.name} for the FootFit tournament (name, mobile, number, size and photo). Use the same link for any change until the tournament starts:\n${link()}`;
   return `<div class="row" style="gap:16px">${team.logo ? `<img src="${esc(team.logo)}" alt="" style="width:76px;height:76px;object-fit:contain">` : ''}<h1 class="sp" style="font-size:30px;overflow-wrap:anywhere"><bdi>${esc(team.name)}</bdi></h1></div>
-    ${state ? `<p class="note">${t(state)}</p>` : ''}
-    ${boss && can ? `<section class="panel"><h2>${t('Send this link to your players')}</h2><a class="btn y w" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${t('Send on WhatsApp')}</a><div class="link">${esc(link())}</div><button class="btn o w" data-act="copy">${t(copied ? 'Copied ✓' : 'Copy the link')}</button><p class="help">${t('You are the captain on this phone. Keep using this phone to remove a player.')}</p></section>` : ''}
+    ${state ? `<p class="note">${t(state)}</p>` : ''}${can && lastDay() ? `<p class="mute sm">${t('This link works for changes until')} <bdi>${lastDay()}</bdi></p>` : ''}
+    ${boss && can && !(edit && edit !== 'new') ? `<section class="panel"><h2>${t('Send this link to your players')}</h2><a class="btn y w" target="_blank" rel="noopener" href="${wa('', msg)}">${t('Send on WhatsApp')}</a><div class="link">${esc(link())}</div><button class="btn o w" data-act="copy">${t(copied ? 'Copied ✓' : 'Copy the link')}</button><button class="btn o w" data-act="teamedit">${t('Change the team name or logo')}</button><p class="help">${t('You are the captain, so you can also remove a player from the list below.')}</p></section>` : ''}
     ${me.length && !edit ? `<section class="panel"><h2>${t('You are registered')} ✓</h2>${team.status === 'new' ? `<p class="mute">${t('The organisers check the team before it appears in the app.')}</p>` : ''}${can ? me.map(p => { const x = team.players.find(q => q.id === p.id); return `<b><span class="num">${x.n}</span> · <bdi>${esc(x.name)}</bdi></b><div class="two"><button data-act="edit" data-id="${p.id}">${t('Change my details')}</button><button data-act="drop" data-id="${p.id}">${t(sure === p.id ? 'Sure?' : 'Remove me from the team')}</button></div>`; }).join('') : ''}${can && !full ? `<button class="btn o w" data-act="another">${t('Add another player from this phone')}</button>` : ''}</section>` : ''}
     ${err && !(can && edit) ? `<p class="bad" role="alert" id="err">${t(err)}</p>` : ''}
-    ${can && edit ? pForm() : can && full && !me.length ? `<p class="note">${t('The team is complete.')}</p>` : ''}
+    ${can && edit === 'team' ? pTeamForm() : can && edit && edit !== 'claim' ? pForm() : can && full && !me.length && !edit ? `<p class="note">${t('The team is complete.')}</p>` : ''}
+    ${can && !me.length && edit !== 'team' ? pClaim() : ''}
     <section class="rlist"><h2>${t('Players')} <span class="num">${team.players.length} / ${team.max}</span></h2>${team.players.map(row).join('') || `<p class="mute">${t('No players yet.')}</p>`}</section>`;
 }
 function render() {
@@ -477,40 +497,75 @@ function render() {
 }
 async function load(quiet) {
   if (!quiet) { team = undefined; info = null; edit = null; err = ''; render(); }
-  const c = code(), i = inv(), a = adm(), h = location.hash;
-  if (i && mine.used[i]) { location.replace('#t=' + mine.used[i]); return; }   // the captain opens the first link again: straight to the team
+  if (!quiet) via = '';
+  const i = inv(), a = adm(), h = location.hash;
   if (!quiet) { made = null; draft = {}; }
-  if (!c && !i && !a) { down = false; render(); return; }
+  if (!code() && !i && !a) { down = false; render(); return; }
   try {
-    const got = c ? await rpc('reg_team', { p_code: c, p_key: bossKey() }) : i ? await rpc('reg_invited', { p_token: i }) || {} : await rpc('reg_admin_ok', { p_admin: a });
+    if (i && !via) { const v = await rpc('reg_invited', { p_token: i }) || {}; if (h !== location.hash) return; if (v.code) via = v.code; else { down = false; info = v; render(); return; } }
+    const c = code(), got = c ? await rpc('reg_team', { p_code: c, p_key: bossKey() }) : await rpc('reg_admin_ok', { p_admin: a });
     if (a && got.ok) { sent = mine.sent.length ? await rpc('reg_sent', { p_admin: a, p_tokens: mine.sent }) : []; if (!quiet && mine.branch) draft.branch = mine.branch; }
     if (h !== location.hash) return;
     down = false; if (c) team = got; else info = got;
   }
   catch { if (!quiet) { down = true; render(); } return; }
-  if (c && team && !quiet) { draft = { pos: 'out' }; if (!myPlayers().length && team.players.length < team.max) edit = 'new'; }
-  if (edit && edit !== 'new' && !(team && myPlayers().some(p => p.id === edit.id))) edit = null;
+  if (code() && team && !quiet) { draft = {}; if (!myPlayers().length && team.players.length < team.max) edit = 'new'; }
+  if (edit?.id && !(team && myPlayers().some(p => p.id === edit.id))) edit = null;
   render();
 }
-async function shrink(file, max, cover) {
-  const im = await createImageBitmap(file), c = document.createElement('canvas'), q = Math.min(im.width, im.height), g = c.getContext('2d');
-  if (cover) { c.width = c.height = Math.min(max, q); g.drawImage(im, (im.width - q) / 2, (im.height - q) / 4, q, q, 0, 0, c.width, c.height); }
-  else { const k = Math.min(1, max / Math.max(im.width, im.height)); c.width = Math.max(1, im.width * k); c.height = Math.max(1, im.height * k); g.drawImage(im, 0, 0, c.width, c.height); }
-  if (!cover) { const png = c.toDataURL('image/png'); if (png.length <= 400000) return png; }
-  let u; for (const q of [.84, .7, .5]) { u = c.toDataURL('image/jpeg', q); if (u.length <= 190000) break; }
-  return u;
+/* The player places the photo in a square with the app's own shape: drag to move, two fingers, the wheel or the bar to zoom.
+   x, y = the middle of the square on the picture; z = 1 when the square is as large as the picture allows. */
+let crop = null, source = null;   // source: the picture chosen on this visit and its placing, to adjust it again without losing quality
+const side = () => Math.min(crop.im.width, crop.im.height) / crop.z;
+function drawCrop(c = $('#crop canvas')) {
+  const q = side(), g = c.getContext('2d'), fit = (v, n) => Math.max(q / 2, Math.min(n - q / 2, v));
+  crop.x = fit(crop.x, crop.im.width); crop.y = fit(crop.y, crop.im.height);
+  g.imageSmoothingQuality = 'high'; g.fillStyle = '#1a1a1a'; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(crop.im, crop.x - q / 2, crop.y - q / 2, q, q, 0, 0, c.width, c.height);
+  return c;
+}
+const zoomCrop = z => { crop.z = Math.max(1, Math.min(4, z)); $('#crop input').value = crop.z; drawCrop(); };
+async function openCrop(from) {
+  if (from.im) crop = { ...from };
+  else {
+    const b = await createImageBitmap(from), k = Math.min(1, 2000 / Math.max(b.width, b.height)), im = document.createElement('canvas');
+    im.width = Math.max(1, Math.round(b.width * k)); im.height = Math.max(1, Math.round(b.height * k)); im.getContext('2d').drawImage(b, 0, 0, im.width, im.height);
+    const q = Math.min(im.width, im.height); crop = { im, x: im.width / 2, y: (im.height - q) / 4 + q / 2, z: 1 };
+  }
+  const d = $('#crop');
+  d.innerHTML = `<h2>${t('Place your photo')}</h2><p class="mute sm">${t('This is how it appears in the app. Drag to move it, and zoom with two fingers or the bar.')}</p><canvas width="840" height="840" role="img" aria-label="${t('Your photo')}"></canvas><input type="range" min="1" max="4" step="0.01" value="${crop.z}" dir="ltr" aria-label="${t('Zoom')}"><button class="btn y w" data-act="cropok">${t('Use this photo')}</button><button class="btn o w" data-act="cropno">${t('Cancel')}</button>`;
+  const c = d.querySelector('canvas'), on = new Map(), gap = () => { const [a, b] = [...on.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  d.querySelector('input').oninput = e => zoomCrop(+e.target.value);
+  c.onpointerdown = e => { try { c.setPointerCapture(e.pointerId); } catch {} on.set(e.pointerId, { x: e.clientX, y: e.clientY }); };
+  c.onpointermove = e => {
+    const was = on.get(e.pointerId); if (!was) return;
+    const k = side() / c.clientWidth / on.size, far = on.size === 2 && gap();
+    crop.x -= (e.clientX - was.x) * k; crop.y -= (e.clientY - was.y) * k; on.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (far) zoomCrop(crop.z * gap() / far); else drawCrop();
+  };
+  c.onpointerup = c.onpointercancel = e => on.delete(e.pointerId);
+  c.onwheel = e => { e.preventDefault(); zoomCrop(crop.z * (e.deltaY < 0 ? 1.08 : .925)); };
+  d.showModal(); drawCrop();
+}
+const jpeg = c => { let u; for (const q of [.84, .7, .5]) { u = c.toDataURL('image/jpeg', q); if (u.length <= 190000) break; } return u; };
+async function shrink(file, max) {
+  const im = await createImageBitmap(file), c = document.createElement('canvas'), k = Math.min(1, max / Math.max(im.width, im.height));
+  c.width = Math.max(1, im.width * k); c.height = Math.max(1, im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  const png = c.toDataURL('image/png'); if (png.length <= 400000) return png;
+  return jpeg(c);
 }
 const clean = v => String(v || '').trim().replace(/\s+/g, ' ').replace(/[‘’]/g, "'"), LATIN = /^[A-Za-z][A-Za-z'.-]*( [A-Za-z][A-Za-z'.-]*)+$/;
 const mobile = v => { const d = String(v || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g, '').replace(/^(00)?20(?=1)/, '0'); return /^01[0125]\d{8}$/.test(d) ? d : ''; };
+const TEAM = /^(?=.{2})[A-Za-z0-9][A-Za-z0-9 '&.-]*$/;
 const fail = m => { err = m; busy = false; render(); $('#err')?.scrollIntoView({ block: 'center' }); };
 const ACT = {
   again: () => load(),
   copy: async () => { try { await navigator.clipboard.writeText(link()); copied = true; render(); setTimeout(() => { copied = false; render(); }, 2500); } catch { getSelection().selectAllChildren($('.link')); } },
-  another: () => { draft = { pos: 'out' }; err = ''; edit = 'new'; render(); $('#form').scrollIntoView(); },
+  another: () => { draft = {}; err = ''; edit = 'new'; render(); $('#form').scrollIntoView(); },
   cancel: () => { edit = null; err = ''; render(); scrollTo(0, 0); },
   edit: async b => {
     const p = mine.players[code()].find(x => x.id === b.id); err = '';
-    try { const r = await rpc('reg_mine', { p_id: p.id, p_key: p.key }); if (!r) return load(true); draft = { name: r.name, n: r.n, pos: r.gk ? 'gk' : 'out', photo: r.photo, age: r.guardian ? 'kid' : 'adult', guardian: r.guardian || '', member: true }; edit = p; render(); $('#form').scrollIntoView(); }
+    try { const r = await rpc('reg_mine', { p_id: p.id, p_key: p.key }); if (!r) return load(true); draft = { name: r.name, phone: r.phone || '', n: r.n, size: r.size, photo: r.photo, agree: true }; edit = p; render(); $('#form').scrollIntoView(); }
     catch (e) { fail(RED[e.message] || 'Not saved. Try again.'); }
   },
   drop: async b => {
@@ -519,10 +574,35 @@ const ACT = {
     try { await rpc('reg_drop', { p_code: code(), p_id: b.id, p_key: own ? own.key : bossKey() }); err = ''; if (own) { mine.players[code()] = mine.players[code()].filter(p => p !== own); keep(); return load(); } load(true); }
     catch (e) { err = RED[e.message] || 'Not saved. Try again.'; load(true); }
   },
+  adjust: async () => { try { await openCrop(source && source.out === draft.photo ? source : await (await fetch(draft.photo)).blob()); } catch { fail('This picture did not open. Try a JPG or PNG picture.'); } },
+  cropno: () => { $('#crop').close(); render(); },
+  cropok: () => { const c = document.createElement('canvas'); c.width = c.height = 420; draft.photo = jpeg(drawCrop(c)); source = { ...crop, out: draft.photo }; err = ''; $('#crop').close(); render(); },
+  teamedit: () => { draft = { team: team.name, logo: team.logo }; err = ''; edit = 'team'; render(); $('#form').scrollIntoView(); },
+  teamsave: async () => {
+    const name = clean(draft.team);
+    if (!TEAM.test(name)) return fail('Write the team name in English letters.');
+    err = ''; busy = true; render();
+    try { await rpc('reg_edit_team', { p_code: code(), p_key: bossKey(), p_name: name, p_logo: draft.logo === team.logo ? null : draft.logo || null }); edit = null; draft = {}; await load(true); busy = false; render(); scrollTo(0, 0); }
+    catch (e) { fail(RED[e.message] || 'Not saved. Try again.'); }
+  },
+  claimopen: () => { err = ''; edit = 'claim'; render(); $('#form').scrollIntoView(); },
+  claim: async () => {
+    const phone = mobile(draft.claim), c = code();
+    if (!phone) return fail('Write a correct Egyptian mobile number.');
+    err = ''; busy = true; render();
+    try {
+      const r = await rpc('reg_claim', { p_code: c, p_phone: phone });
+      if (r.wait) return fail('Too many tries. Try again in an hour.');
+      if (!r.boss && !r.ids.length) return fail('This mobile is not registered in this team.');
+      if (r.boss) mine.teams[c] = { key: r.key, name: team.name };
+      mine.players[c] = [...(mine.players[c] || []).filter(p => !r.ids.includes(p.id)), ...r.ids.map(id => ({ id, key: r.key }))]; keep();
+      busy = false; await load(); scrollTo(0, 0);
+    } catch (e) { fail(RED[e.message] || 'Not saved. Try again.'); }
+  },
   next: () => { made = null; draft = { branch: mine.branch }; err = ''; render(); scrollTo(0, 0); },
   invite: async () => {
     const branch = clean(draft.branch), captain = clean(draft.captain), phone = mobile(draft.phone);
-    if (branch.length < 2) return fail('Write the branch name.');
+    if (!BRANCHES.includes(branch)) return fail('Choose the branch.');
     if (captain.length < 5 || !captain.includes(' ')) return fail('Write the captain’s first and last name.');
     if (!phone) return fail('Write a correct Egyptian mobile number.');
     err = ''; busy = true; render();
@@ -534,22 +614,22 @@ const ACT = {
   },
   team: async () => {
     const name = clean(draft.team), i = inv();
-    if (name.length < 2 || !/^[A-Za-z0-9][A-Za-z0-9 '&.-]*$/.test(name)) return fail('Write the team name in English letters.');
+    if (!TEAM.test(name)) return fail('Write the team name in English letters.');
     err = ''; busy = true; render();
-    try { const r = await rpc('reg_new_team', { p_token: i, p_name: name, p_logo: draft.logo || null }); mine.teams[r.code] = { key: r.key, name }; mine.used[i] = r.code; keep(); busy = false; draft = {}; location.hash = 't=' + r.code; scrollTo(0, 0); }
+    try { const r = await rpc('reg_new_team', { p_token: i, p_name: name, p_logo: draft.logo || null }); mine.teams[r.code] = { key: r.key, name }; keep(); busy = false; await load(); scrollTo(0, 0); }
     catch (e) { fail(RED[e.message] || 'Not saved. Try again.'); }
   },
   player: async () => {
-    const name = clean(draft.name), g = clean(draft.guardian), kid = draft.age === 'kid', own = edit === 'new' ? null : edit;
+    const name = clean(draft.name), phone = mobile(draft.phone), own = edit === 'new' ? null : edit;
     if (name.length < 5 || !LATIN.test(name)) return fail('Write your first and last name in English letters.');
-    if (!draft.photo) return fail('Add your photo.');
+    if (!phone) return fail('Write a correct Egyptian mobile number.');
     if (!draft.n) return fail('Choose your shirt number.');
-    if (!draft.age) return fail('Choose your age.');
-    if (kid && (g.length < 5 || !g.includes(' '))) return fail('Write the parent’s first and last name.');
-    if (!draft.member || !draft.agree) return fail('Tick both boxes to continue.');
+    if (!draft.size) return fail('Choose your shirt size.');
+    if (!draft.photo) return fail('Add your photo.');
+    if (!draft.agree) return fail('Tick the box to continue.');
     err = ''; busy = true; render();
     try {
-      const r = await rpc('reg_player', { p_code: code(), p_name: name, p_n: draft.n, p_gk: draft.pos === 'gk', p_photo: draft.photo, p_guardian: kid ? g : null, p_id: own?.id || null, p_key: own?.key || null, p_boss: bossKey() });
+      const r = await rpc('reg_player', { p_code: code(), p_name: name, p_phone: phone, p_n: draft.n, p_size: draft.size, p_photo: draft.photo, p_id: own?.id || null, p_key: own?.key || null, p_boss: bossKey() });
       if (!own) { (mine.players[code()] = mine.players[code()] || []).push({ id: r.id, key: r.key }); keep(); }
       edit = null; await load(true); busy = false; render(); scrollTo(0, 0);
     } catch (e) { if (e.message === 'number taken') draft.n = 0; await load(true); fail(RED[e.message] || 'Not saved. Try again.'); }
@@ -557,19 +637,19 @@ const ACT = {
 };
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-set]'), a = e.target.closest('[data-act]');
-  if (s && !busy) { const { set: k, v } = s.dataset; if (k === 'age' && draft.age !== v) draft.agree = false; draft[k] = k === 'n' ? +v : v; render(); $(`[data-set="${k}"][data-v="${v}"]`)?.focus({ preventScroll: true }); }
+  if (s && !busy) { const { set: k, v } = s.dataset; draft[k] = k === 'n' ? +v : v; render(); $(`[data-set="${k}"][data-v="${v}"]`)?.focus({ preventScroll: true }); }
   else if (a && !a.disabled) ACT[a.dataset.act](a.dataset);
   else if (e.target.closest('#lang')) { LANG = LANG === 'ar' ? 'en' : 'ar'; try { localStorage.ffLang = LANG; } catch {} render(); }
 });
 document.addEventListener('input', e => { const k = e.target.dataset.k; if (k) draft[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; });
 document.addEventListener('change', async e => {
   const k = e.target.dataset.pic, f = k && e.target.files[0]; if (!f) return;
-  try { draft[k] = await shrink(f, k === 'logo' ? 360 : 420, k !== 'logo'); err = ''; } catch { err = 'This picture did not open. Try a JPG or PNG picture.'; }
+  try { if (k === 'photo') { await openCrop(f); return; } draft[k] = await shrink(f, 360); err = ''; } catch { err = 'This picture did not open. Try a JPG or PNG picture.'; }
   render();
 });
 addEventListener('hashchange', () => load());
 // Fresh numbers while the page is open, but never while someone is typing.
-setInterval(() => { if (!document.hidden && (code() ? team : adm() && info?.ok) && !busy && !sure && !document.activeElement?.matches('input')) load(true); }, 15000);
+setInterval(() => { if (!document.hidden && (code() ? team : adm() && info?.ok) && !busy && !sure && !$('#crop').open && !document.activeElement?.matches('input,select')) load(true); }, 15000);
 load();
 </script>
 </body>
