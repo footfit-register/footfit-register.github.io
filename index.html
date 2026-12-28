@@ -365,8 +365,9 @@ fieldset{border:0;padding:0;min-width:0;display:grid;gap:10px} legend{font-size:
 <main id="main"></main>
 <dialog id="crop"></dialog>
 <script>
-/* Two links, nothing without one: #a= the branch admins' shared link, where they make a link for each team; #c= the team's own link: the
-   captain makes the team with it, then sends the same link to the players, and it works until the tournament starts. #t= an older team link. Rules: server/008-register.sql. */
+/* Three links, nothing without one: #a= the branch admins' shared link, where they make a link for each captain; #c= the captain's own
+   link, which makes the team and is the captain on any phone; #t= the players' link, which the captain gets for them and which never has
+   the captain's rights. The last two work until the tournament starts. Rules: server/008-register.sql. */
 const SB = {"url": "https://hhymuthhxfwkjawqsjle.supabase.co", "key": "sb_publishable_3h2Q2jRW4Ln5oLeV7LuneQ_gK--e_FE"};
 const $ = s => document.querySelector(s), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let LANG = 'en'; try { if (localStorage.ffLang === 'ar') LANG = 'ar'; } catch {}
@@ -382,16 +383,18 @@ const AR = {
  
   'This admin link has changed. Ask the organisers for the new one.': 'لينك الأدمنز اتغيّر. اطلب الجديد من المنظمين.', 'Branch admins': 'أدمنز الفروع', 'The link is ready': 'اللينك جاهز', 'Send to the captain on WhatsApp': 'ابعته للكابتن على واتساب', 'Make a link for another captain': 'اعمل لينك لكابتن تاني',
   'Branch': 'الفرع', 'If the captain is under 18, write a parent’s mobile.': 'لو الكابتن أقل من 18 سنة، اكتب موبايل ولي أمره.', 'Make the link': 'اعمل اللينك', 'Links made on this phone': 'اللينكات اللي اتعملت من الموبايل ده', 'No team yet': 'لسه ما عملش الفريق', 'Registering': 'بيسجّلوا', 'Approved': 'اتوافق عليه', 'Not accepted': 'اترفض', 'Send again': 'ابعته تاني', 'Write the captain’s first and last name.': 'اكتب اسم الكابتن الأول والأخير.',
-  'This team was removed. Ask your branch admin for a new link.': 'الفريق ده اتشال. اطلب من أدمن الفرع لينك جديد.', 'Write your team name, then send this same link to your players. Each one adds their own details.': 'اكتب اسم فريقك، وبعدها ابعت نفس اللينك ده للاعيبة، وكل واحد يسجّل بياناته.',
-  'Only the captain does this step. If you are a player, wait until your captain makes the team, then open the link again.': 'الخطوة دي للكابتن بس. لو إنت لاعب، استنى الكابتن يعمل الفريق وبعدين افتح اللينك تاني.',
-  'Make a link for each team and send it to its captain.': 'اعمل لينك لكل فريق وابعته للكابتن بتاعه.', 'Choose the branch': 'اختار الفرع', 'Choose the branch.': 'اختار الفرع.',
+  'This team was removed. Ask your branch admin for a new link.': 'الفريق ده اتشال. اطلب من أدمن الفرع لينك جديد.',
+ 
+  'Choose the branch': 'اختار الفرع', 'Choose the branch.': 'اختار الفرع.',
   'Your mobile': 'موبايلك', 'Only the organisers see it. It also opens your details from another phone.': 'المنظمين بس اللي بيشوفوه. وبيفتحلك بياناتك لو دخلت من موبايل تاني.', 'Number 1 is the goalkeeper. Crossed-out numbers are taken.': 'رقم 1 لحارس المرمى. الأرقام المشطوبة محجوزة.', 'Shirt size': 'مقاس التيشيرت',
   'I agree that my name, number and photo appear in the FootFit app, which anyone can open. If I am under 18, my parent agrees too.': 'موافق إن اسمي ورقمي وصورتي يظهروا في تطبيق FootFit اللي أي حد يقدر يفتحه. ولو أنا أقل من 18 سنة، ولي أمري موافق كمان.',
   'Change the team': 'عدّل الفريق', 'Change the team name or logo': 'عدّل اسم الفريق أو اللوجو', 'Open my details': 'افتح بياناتي', 'The mobile you registered with': 'الموبايل اللي سجّلت بيه', 'Already registered from another phone? Open my details': 'سجّلت قبل كده من موبايل تاني؟ افتح بياناتي',
   'The tournament has started, so the team can’t be changed now.': 'البطولة بدأت، فالفريق مش هينفع يتعدّل دلوقتي.', 'Approved ✓ You can still change your details. The organisers check a change before it shows in the app.': 'اتوافق على الفريق ✓ لسه تقدر تعدّل بياناتك، والمنظمين بيراجعوا التعديل قبل ما يظهر في التطبيق.',
-  'This link works for changes until': 'اللينك ده شغال للتعديل لحد', 'You are the captain, so you can also remove a player from the list below.': 'إنت الكابتن، فتقدر كمان تشيل لاعب من القايمة اللي تحت.',
+  'This link works for changes until': 'اللينك ده شغال للتعديل لحد',
   'Too many tries. Try again in an hour.': 'محاولات كتير. جرّب تاني بعد ساعة.', 'This mobile is not registered in this team.': 'الموبايل ده مش متسجّل في الفريق ده.', 'Choose your shirt size.': 'اختار مقاس التيشيرت.', 'Tick the box to continue.': 'علّم على المربع عشان تكمل.', 'This link already made a team. Open it again.': 'اللينك ده اتعمل بيه فريق. افتحه تاني.',
   'Move or zoom the photo': 'حرّك الصورة أو كبّرها', 'Place your photo': 'ظبّط صورتك', 'This is how it appears in the app. Drag to move it, and zoom with two fingers or the bar.': 'هتظهر في التطبيق كده بالظبط. حرّكها بصباعك، وكبّرها بصباعين أو بالشريط.', 'Zoom': 'تكبير', 'Use this photo': 'استخدم الصورة دي',
+  'Write your team name. You then get another link to send to your players.': 'اكتب اسم فريقك، وبعدها هيطلعلك لينك تاني تبعته للاعيبة.', 'This link is for the captain only. Do not send it to anyone.': 'اللينك ده للكابتن بس. ما تبعتوش لحد.',
+  'Make a link for each captain. The captain then gets another link for the players.': 'اعمل لينك لكل كابتن، والكابتن هيطلعله لينك تاني للاعيبة.', 'Send your players this link only. The link you opened is yours, and it controls the team.': 'ابعت للاعيبة اللينك ده بس. اللينك اللي إنت فاتحه ليك إنت، وهو اللي بيتحكم في الفريق.', 'You can also remove a player from the list below.': 'وتقدر كمان تشيل لاعب من القايمة اللي تحت.',
   'Your team': 'فريقك', 'This team link is not correct. Ask your captain to send it again.': 'لينك الفريق مش صحيح. اطلب من الكابتن يبعته تاني.',
   'Send this link to your players': 'ابعت اللينك ده للاعيبة', 'Send on WhatsApp': 'ابعت على واتساب', 'Copy the link': 'انسخ اللينك', 'Copied ✓': 'اتنسخ ✓',
   'Players': 'اللاعيبة', 'No players yet.': 'لسه مفيش لاعيبة.', 'Captain': 'كابتن', 'Goalkeeper': 'حارس مرمى', 'Remove': 'شيل', 'Sure?': 'متأكد؟', 'You': 'إنت',
@@ -421,12 +424,12 @@ async function rpc(fn, body = {}) {
 let mine = { teams: {}, players: {}, sent: [] }; try { mine = { ...mine, ...JSON.parse(localStorage.ffReg || '{}') }; } catch {}
 const keep = () => { try { localStorage.ffReg = JSON.stringify(mine); } catch {} };
 const at = k => (new RegExp(`^#${k}=(\\w{32})$`).exec(location.hash) || [])[1] || (location.hash.startsWith(`#${k}=`) ? 'x' : ''), code = () => at('t') || via, inv = () => at('c'), adm = () => at('a');
-const url = h => location.origin + location.pathname + h, link = () => made && adm() ? url('#c=' + made.token) : url(inv() ? '#c=' + inv() : '#t=' + code());
+const url = h => location.origin + location.pathname + h, link = () => made && adm() ? url('#c=' + made.token) : url('#t=' + code());
 let via = '';   // the team that this #c= link opens
 let made = null, sent = [];   // the branch admin's newest link, and the links made on this phone
 let info = null, team, down = false, busy = false, err = '', edit = null, sure = '', draft = {}, copied = false;   // edit: 'new' or one of this phone's players
-const myPlayers = () => (mine.players[code()] || []).filter(p => team.players.some(x => x.id === p.id));
-const bossKey = () => mine.teams[code()]?.key || null;
+const bossKey = () => at('t') ? null : inv() || null;   // the captain's link itself is the key
+const myPlayers = () => { const l = (mine.players[code()] || []).filter(p => team.players.some(x => x.id === p.id)), cap = bossKey() && team.players.find(p => p.cap); return cap && !l.some(p => p.id === cap.id) ? [{ id: cap.id, key: bossKey() }, ...l] : l; };
 
 const CAM = '<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.500"/></svg>';
 const inp = (k, label, help, more) => `<label class="f">${t(label)}<input data-k="${k}" value="${esc(draft[k])}" ${more}>${help ? `<span class="help">${t(help)}</span>` : ''}</label>`;
@@ -440,23 +443,23 @@ const save = (label, act = 'player') => `<p class="bad" role="alert" id="err">${
 
 const shut = () => `<div class="empty"><h2>${t('Registration is closed.')}</h2><p>${t('Contact the organisers if you have a question.')}</p></div>`;
 function pHome() {
-  const own = Object.entries(mine.teams).map(([c, x]) => `<a class="btn o w" href="#t=${esc(c)}">${t('Your team')}: <bdi>${esc(x.name)}</bdi></a>`).join('');
+  const own = Object.entries(mine.teams).map(([c, x]) => `<a class="btn o w" href="${x.token ? '#c=' + esc(x.token) : '#t=' + esc(c)}">${t('Your team')}: <bdi>${esc(x.name)}</bdi></a>`).join('');
   return `<div class="empty"><h2>${t('Registration is through your FootFit branch')}</h2><p>${t('Ask the admin at your branch to send you the link for your team.')}</p></div>${own}`;
 }
 function pInvite() {
   if (!info.captain) return `<div class="empty">${t('This link is not correct or was cancelled. Ask your branch admin for a new one.')}</div>`;
   if (info.used) return `<div class="empty">${t('This team was removed. Ask your branch admin for a new link.')}</div>`;
   if (!info.open) return shut();
-  return `<div><h1 style="font-size:32px">${t('Register your team')}</h1><p class="mute" style="margin-top:8px">${t('Captain')}: <b style="color:var(--ink)"><bdi>${esc(info.captain)}</bdi></b> · <bdi>${esc(info.branch)}</bdi></p><p class="mute" style="margin-top:8px">${t('Write your team name, then send this same link to your players. Each one adds their own details.')}</p></div><p class="note">${t('Only the captain does this step. If you are a player, wait until your captain makes the team, then open the link again.')}</p>
+  return `<div><h1 style="font-size:32px">${t('Register your team')}</h1><p class="mute" style="margin-top:8px">${t('Captain')}: <b style="color:var(--ink)"><bdi>${esc(info.captain)}</bdi></b> · <bdi>${esc(info.branch)}</bdi></p><p class="mute" style="margin-top:8px">${t('Write your team name. You then get another link to send to your players.')}</p></div><p class="note">${t('This link is for the captain only. Do not send it to anyone.')}</p>
     ${info.teams >= info.places ? `<p class="note">${t('All 24 places are taken. A new team joins the waiting list.')}</p>` : ''}
     <section class="panel">${inp('team', 'Team name', 'In English letters, as it should appear in the app.', 'maxlength="28" dir="ltr" autocomplete="off"')}${pic('logo', 'Team logo (optional)', '')}${priv()}${save('Create the team', 'team')}</section>`;
 }
 const wa = (phone, text) => `https://wa.me/${phone ? '2' + esc(phone) : ''}?text=${encodeURIComponent(text)}`;
-const invText = (name, token) => LANG === 'ar' ? `أهلًا كابتن ${name}، ده لينك فريقك في بطولة FootFit.\n1. افتحه واكتب اسم الفريق وسجّل نفسك.\n2. ابعت نفس اللينك للاعيبة فريقك بس، وكل واحد يسجّل بياناته.\nاللينك شغال لأي تعديل لحد ما البطولة تبدأ:\n${url('#c=' + token)}` : `Hello captain ${name}, this is your team’s link for the FootFit tournament.\n1. Open it, write the team name and add yourself.\n2. Send the same link to your own players only, and each one adds their details.\nIt works for any change until the tournament starts:\n${url('#c=' + token)}`;
+const invText = (name, token) => LANG === 'ar' ? `أهلًا كابتن ${name}، ده لينك الكابتن لفريقك في بطولة FootFit. اللينك ده ليك إنت بس، ما تبعتوش لحد.\n1. افتحه واكتب اسم الفريق وسجّل نفسك.\n2. هيطلعلك زرار تبعت بيه لينك تاني للاعيبة.\nاحتفظ بالرسالة دي، اللينك شغال لأي تعديل لحد ما البطولة تبدأ:\n${url('#c=' + token)}` : `Hello captain ${name}, this is the captain’s link for your team in the FootFit tournament. It is for you only, please don’t forward it.\n1. Open it, write the team name and add yourself.\n2. A button there sends your players their own link.\nKeep this message: the link works for any change until the tournament starts:\n${url('#c=' + token)}`;
 function pAdmin() {
   if (!info.ok) return `<div class="empty">${t('This admin link has changed. Ask the organisers for the new one.')}</div>`;
   const state = x => !x.used ? 'No team yet' : x.status === 'approved' ? 'Approved' : x.status === 'rejected' ? 'Not accepted' : 'Registering';
-  return `<div><h1 style="font-size:32px">${t('Branch admins')}</h1><p class="mute" style="margin-top:8px">${t('Make a link for each team and send it to its captain.')}</p></div>
+  return `<div><h1 style="font-size:32px">${t('Branch admins')}</h1><p class="mute" style="margin-top:8px">${t('Make a link for each captain. The captain then gets another link for the players.')}</p></div>
     ${!info.open ? shut() : made ? `<section class="panel"><h2>${t('The link is ready')} ✓</h2><p><bdi>${esc(made.captain)}</bdi></p><a class="btn y w" target="_blank" rel="noopener" href="${wa(made.phone, invText(made.captain, made.token))}">${t('Send to the captain on WhatsApp')}</a><div class="link">${esc(link())}</div><button class="btn o w" data-act="copy">${t(copied ? 'Copied ✓' : 'Copy the link')}</button><button class="btn o w" data-act="next">${t('Make a link for another captain')}</button></section>`
       : `<section class="panel"><label class="f">${t('Branch')}<select data-k="branch"><option value="">${t('Choose the branch')}</option>${BRANCHES.map(b => `<option ${draft.branch === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label>${inp('captain', 'Captain’s full name', '', 'maxlength="40" autocomplete="off"')}${inp('phone', 'Captain’s mobile', 'If the captain is under 18, write a parent’s mobile.', TEL + ' autocomplete="off"')}${save('Make the link', 'invite')}</section>`}
     ${sent.length ? `<section class="rlist"><h2>${t('Links made on this phone')}</h2>${sent.map(x => `<div class="row"><div class="sp"><b><bdi>${esc(x.name || x.captain)}</bdi></b><div class="mute sm">${x.name ? `<bdi>${esc(x.captain)}</bdi> · ` : ''}<bdi>${esc(x.branch)}</bdi>${x.used ? ` · ${t('Players')} <span class="num">${x.players}</span>` : ''}</div><div class="sm" style="color:${x.used ? 'var(--green)' : 'var(--sun)'}">${t(state(x))}</div></div>${x.status === 'rejected' ? '' : `<a class="btn o" target="_blank" rel="noopener" href="${wa(x.phone, invText(x.captain, x.token))}">${t('Send again')}</a>`}</div>`).join('')}</section>` : ''}`;
@@ -481,11 +484,11 @@ function pTeam() {
   const msg = LANG === 'ar' ? `سجّل بياناتك في فريق ${team.name} لبطولة FootFit (الاسم والموبايل والرقم والمقاس والصورة). نفس اللينك لأي تعديل لحد ما البطولة تبدأ:\n${link()}` : `Add your details to ${team.name} for the FootFit tournament (name, mobile, number, size and photo). Use the same link for any change until the tournament starts:\n${link()}`;
   return `<div class="row" style="gap:16px">${team.logo ? `<img src="${esc(team.logo)}" alt="" style="width:76px;height:76px;object-fit:contain">` : ''}<h1 class="sp" style="font-size:30px;overflow-wrap:anywhere"><bdi>${esc(team.name)}</bdi></h1></div>
     ${state ? `<p class="note">${t(state)}</p>` : ''}${can && lastDay() ? `<p class="mute sm">${t('This link works for changes until')} <bdi>${lastDay()}</bdi></p>` : ''}
-    ${boss && can && !(edit && edit !== 'new') ? `<section class="panel"><h2>${t('Send this link to your players')}</h2><a class="btn y w" target="_blank" rel="noopener" href="${wa('', msg)}">${t('Send on WhatsApp')}</a><div class="link">${esc(link())}</div><button class="btn o w" data-act="copy">${t(copied ? 'Copied ✓' : 'Copy the link')}</button><button class="btn o w" data-act="teamedit">${t('Change the team name or logo')}</button><p class="help">${t('You are the captain, so you can also remove a player from the list below.')}</p></section>` : ''}
+    ${boss && can && !(edit && edit !== 'new') ? `<section class="panel"><h2>${t('Send this link to your players')}</h2><a class="btn y w" target="_blank" rel="noopener" href="${wa('', msg)}">${t('Send on WhatsApp')}</a><div class="link">${esc(link())}</div><button class="btn o w" data-act="copy">${t(copied ? 'Copied ✓' : 'Copy the link')}</button><button class="btn o w" data-act="teamedit">${t('Change the team name or logo')}</button><p class="help">${t('Send your players this link only. The link you opened is yours, and it controls the team.')} ${t('You can also remove a player from the list below.')}</p></section>` : ''}
     ${me.length && !edit ? `<section class="panel"><h2>${t('You are registered')} ✓</h2>${team.status === 'new' ? `<p class="mute">${t('The organisers check the team before it appears in the app.')}</p>` : ''}${can ? me.map(p => { const x = team.players.find(q => q.id === p.id); return `<b><span class="num">${x.n}</span> · <bdi>${esc(x.name)}</bdi></b><div class="two"><button data-act="edit" data-id="${p.id}">${t('Change my details')}</button><button data-act="drop" data-id="${p.id}">${t(sure === p.id ? 'Sure?' : 'Remove me from the team')}</button></div>`; }).join('') : ''}${can && !full ? `<button class="btn o w" data-act="another">${t('Add another player from this phone')}</button>` : ''}</section>` : ''}
     ${err && !(can && edit) ? `<p class="bad" role="alert" id="err">${t(err)}</p>` : ''}
     ${can && edit === 'team' ? pTeamForm() : can && edit && edit !== 'claim' ? pForm() : can && full && !me.length && !edit ? `<p class="note">${t('The team is complete.')}</p>` : ''}
-    ${can && !me.length && edit !== 'team' ? pClaim() : ''}
+    ${can && !me.length && !boss ? pClaim() : ''}
     <section class="rlist"><h2>${t('Players')} <span class="num">${team.players.length} / ${team.max}</span></h2>${team.players.map(row).join('') || `<p class="mute">${t('No players yet.')}</p>`}</section>`;
 }
 function render() {
@@ -564,7 +567,7 @@ const ACT = {
   another: () => { draft = {}; err = ''; edit = 'new'; render(); $('#form').scrollIntoView(); },
   cancel: () => { edit = null; err = ''; render(); scrollTo(0, 0); },
   edit: async b => {
-    const p = mine.players[code()].find(x => x.id === b.id); err = '';
+    const p = myPlayers().find(x => x.id === b.id); err = '';
     try { const r = await rpc('reg_mine', { p_id: p.id, p_key: p.key }); if (!r) return load(true); draft = { name: r.name, phone: r.phone || '', n: r.n, size: r.size, photo: r.photo, agree: true }; edit = p; render(); $('#form').scrollIntoView(); }
     catch (e) { fail(RED[e.message] || 'Not saved. Try again.'); }
   },
@@ -593,8 +596,7 @@ const ACT = {
     try {
       const r = await rpc('reg_claim', { p_code: c, p_phone: phone });
       if (r.wait) return fail('Too many tries. Try again in an hour.');
-      if (!r.boss && !r.ids.length) return fail('This mobile is not registered in this team.');
-      if (r.boss) mine.teams[c] = { key: r.key, name: team.name };
+      if (!r.ids.length) return fail('This mobile is not registered in this team.');
       mine.players[c] = [...(mine.players[c] || []).filter(p => !r.ids.includes(p.id)), ...r.ids.map(id => ({ id, key: r.key }))]; keep();
       busy = false; await load(); scrollTo(0, 0);
     } catch (e) { fail(RED[e.message] || 'Not saved. Try again.'); }
@@ -616,7 +618,7 @@ const ACT = {
     const name = clean(draft.team), i = inv();
     if (!TEAM.test(name)) return fail('Write the team name in English letters.');
     err = ''; busy = true; render();
-    try { const r = await rpc('reg_new_team', { p_token: i, p_name: name, p_logo: draft.logo || null }); mine.teams[r.code] = { key: r.key, name }; keep(); busy = false; await load(); scrollTo(0, 0); }
+    try { const r = await rpc('reg_new_team', { p_token: i, p_name: name, p_logo: draft.logo || null }); mine.teams[r.code] = { token: i, name }; keep(); busy = false; await load(); scrollTo(0, 0); }
     catch (e) { fail(RED[e.message] || 'Not saved. Try again.'); }
   },
   player: async () => {
