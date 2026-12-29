@@ -342,6 +342,8 @@ html[lang=ar] .ar :is(h2,.btn,input,p,label){font-family:var(--body)}
 
 /* registration, the organiser's side */
 .rgs{display:grid;gap:10px} .rg{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px} .rg img,.rg .noimg{width:96px;height:96px;border-radius:12px;object-fit:cover;flex:none;background:#1a1a1a} .rg .btn{min-height:44px;margin-top:8px} .rgt{width:100%;text-align:start}
+.rgl{display:inline-block;font-weight:700;font-size:14px;color:var(--sun);margin-top:4px} .rgl.ok{color:var(--green)}
+#regedit{position:fixed;inset:0;z-index:90;background:#000;display:flex;flex-direction:column} #regedit>.row{padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)} #regedit iframe{flex:1;border:0;width:100%}
 
 main{max-width:560px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:18px}
 .top .t{flex:1} .lang{min-width:52px;height:44px;border:1.5px solid var(--line);border-radius:999px;text-align:center;font-weight:700;padding:0 12px}
@@ -355,7 +357,7 @@ fieldset{border:0;padding:0;min-width:0;display:grid;gap:10px} legend{font-size:
 .rlist{display:grid;gap:8px} .rlist .row{border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:54px} .rlist .no{font:800 22px/1 var(--display);color:var(--sun);min-width:34px;text-align:center}
 .link{font-size:13px;color:var(--mute);overflow-wrap:anywhere;direction:ltr;text-align:start;border:1px dashed var(--line);border-radius:10px;padding:10px}
 .note{border-inline-start:4px solid var(--sun);padding:4px 14px} a.btn{text-decoration:none;color:inherit} a.btn.y{color:#000}
-.bad:empty{display:none}
+.bad:empty{display:none} header[hidden]{display:none}
 .rlist .row{flex-wrap:wrap} .acts{flex-basis:100%;display:flex;gap:8px} .acts .btn{flex:1;min-height:44px;padding:6px 8px;font-size:14px} .rlist button.row{width:100%;text-align:start;color:inherit;cursor:pointer} .rlist .go{color:var(--sun);font-weight:700}
 #crop{border:0;padding:20px 16px;margin:auto;width:min(100vw,460px);max-width:none;max-height:none;background:#0d0d0d;color:var(--ink);border-radius:20px} #crop::backdrop{background:rgba(0,0,0,.85)} #crop[open]{display:grid;gap:14px}
 #crop canvas{width:min(100%,56vh);aspect-ratio:1;margin:0 auto;display:block;border-radius:16.5%;background:#1a1a1a;touch-action:none;cursor:grab} #crop input{width:100%;accent-color:var(--sun);height:32px}
@@ -399,7 +401,7 @@ const AR = {
   'New team': 'فريق جديد', 'Add the team': 'ضيف الفريق', 'Add a team and send its captain the link, or open a team to change anything in it.': 'ضيف فريق وابعت اللينك للكابتن، أو افتح أي فريق وعدّل فيه اللي إنت عايزه.', 'New teams are closed now. You can still change the teams below until the tournament starts.': 'إضافة فرق جديدة مقفولة دلوقتي. لسه تقدر تعدّل الفرق اللي تحت لحد ما البطولة تبدأ.',
   'All branches': 'كل الفروع', 'Teams': 'الفرق', 'Edit': 'تعديل', 'No teams here yet.': 'لسه مفيش فرق هنا.', 'All teams': 'كل الفرق', 'This team is not here any more.': 'الفريق ده مبقاش موجود.', 'Branch and captain': 'الفرع والكابتن', 'The team is added. Send the captain this link now.': 'الفريق اتضاف. ابعت اللينك ده للكابتن دلوقتي.',
   'Change the branch or captain': 'عدّل الفرع أو الكابتن', 'Replace the captain’s link': 'غيّر لينك الكابتن', 'Sure? The old link stops working': 'متأكد؟ اللينك القديم هيقف', 'Write the team name myself': 'اكتب اسم الفريق بنفسي', 'Cancel this team': 'الغي الفريق ده', 'The captain has not written the team name yet.': 'الكابتن لسه ما كتبش اسم الفريق.',
-  'Change the player': 'عدّل بيانات اللاعب', 'Add a player': 'ضيف لاعب', 'Add the player': 'ضيف اللاعب', 'Player’s full name': 'اسم اللاعب بالكامل', 'Player’s mobile': 'موبايل اللاعب', 'Player’s photo': 'صورة اللاعب', 'The face, clear and alone in the picture.': 'الوش واضح ولوحده في الصورة.', 'With it the player can open their details from the players’ link.': 'بيه اللاعب يقدر يفتح بياناته من لينك اللاعيبة.', 'Only the organisers, the branch admins and your captain see it. It also opens your details from another phone.': 'المنظمين وأدمنز الفروع والكابتن بس اللي بيشوفوه. وبيفتحلك بياناتك لو دخلت من موبايل تاني.',
+  'Change the player': 'عدّل بيانات اللاعب', 'Add a player': 'ضيف لاعب', 'Add the player': 'ضيف اللاعب', 'Player’s full name': 'اسم اللاعب بالكامل', 'Player’s mobile': 'موبايل اللاعب', 'Player’s photo': 'صورة اللاعب', 'The face, clear and alone in the picture.': 'الوش واضح ولوحده في الصورة.', 'With it the player can open their details from the players’ link.': 'بيه اللاعب يقدر يفتح بياناته من لينك اللاعيبة.', 'Only the organisers, referees, branch admins and your captain see it. It also opens your details from another phone.': 'المنظمين والحكام وأدمنز الفروع والكابتن بس اللي بيشوفوه. وبيفتحلك بياناتك لو دخلت من موبايل تاني.',
   'The player agreed that the name, number and photo appear in the FootFit app, which anyone can open. For a player under 18, a parent agreed too.': 'اللاعب موافق إن اسمه ورقمه وصورته يظهروا في تطبيق FootFit اللي أي حد يقدر يفتحه. ولو أقل من 18 سنة، ولي أمره موافق كمان.',
   'The players’ link': 'لينك اللاعيبة', 'Make captain': 'خليه كابتن', 'You can also change or remove a player in the list below.': 'وتقدر كمان تعدّل أو تشيل لاعب من القايمة اللي تحت.',
   'Your team': 'فريقك', 'This team link is not correct. Ask your captain to send it again.': 'لينك الفريق مش صحيح. اطلب من الكابتن يبعته تاني.',
@@ -430,7 +432,8 @@ async function rpc(fn, body = {}) {
 // This phone's keys: the teams it made and the players it added.
 let mine = { teams: {}, players: {} }; try { mine = { ...mine, ...JSON.parse(localStorage.ffReg || '{}') }; } catch {}
 const keep = () => { try { localStorage.ffReg = JSON.stringify(mine); } catch {} };
-const at = k => (new RegExp(`^#${k}=(\\w{32})$`).exec(location.hash) || [])[1] || (location.hash.startsWith(`#${k}=`) ? 'x' : ''), code = () => at('t') || via, inv = () => at('c'), adm = () => at('a');
+const only = () => (/^#a=\w{32}&(\w{32})$/.exec(location.hash) || [])[1] || '';   // one team, open inside the staff app
+const at = k => (new RegExp(`^#${k}=(\\w{32})(?:&\\w{32})?$`).exec(location.hash) || [])[1] || (location.hash.startsWith(`#${k}=`) ? 'x' : ''), code = () => at('t') || via, inv = () => at('c'), adm = () => at('a');
 const url = h => location.origin + location.pathname + h, link = () => url('#t=' + code());
 let via = '';   // the team that this #c= link opens, or that the branch admin has open
 let list = [], sel = '', fresh = '';   // branch admin: all teams, the open one (its captain's link) and the one just added
@@ -486,7 +489,7 @@ function pAdmin() {
 }
 // One team, open by the branch admin: the captain's details and link, then the team itself as its captain sees it, and more.
 function pManage() {
-  const x = row1(), back = `<button class="btn o" style="justify-self:start" data-act="list">${t('All teams')}</button>`;
+  const x = row1(), back = only() ? '' : `<button class="btn o" style="justify-self:start" data-act="list">${t('All teams')}</button>`;
   if (!x) return back + `<div class="empty">${t('This team is not here any more.')}</div>`;
   if (x.code && !team) return back + `<div class="empty">${t('Loading…')}</div>`;
   if (edit === 'info') return pInfo('Branch and captain', 'Save changes', 'invite');
@@ -499,7 +502,7 @@ function pManage() {
 function pForm() {
   const self = edit !== 'new' && team.players.find(p => p.id === edit.id), taken = new Set(team.players.filter(p => p !== self).map(p => p.n)), o = other(self && self.id);
   return `<section class="panel" id="form"><h2>${t(o ? self ? 'Change the player' : 'Add a player' : self ? 'Change my details' : 'Add yourself to the team')}</h2>${!self && bossKey() && !o ? `<p class="note">${t('Captain, you are a player too: add yourself first.')}</p>` : ''}
-    ${inp('name', o ? 'Player’s full name' : 'Your full name', 'First and last name, in English letters.', 'maxlength="30" dir="ltr" autocomplete="off"')}${inp('phone', o ? 'Player’s mobile' : 'Your mobile', o ? 'With it the player can open their details from the players’ link.' : 'Only the organisers, the branch admins and your captain see it. It also opens your details from another phone.', TEL + ` autocomplete="${o ? 'off' : 'tel'}"`)}
+    ${inp('name', o ? 'Player’s full name' : 'Your full name', 'First and last name, in English letters.', 'maxlength="30" dir="ltr" autocomplete="off"')}${inp('phone', o ? 'Player’s mobile' : 'Your mobile', o ? 'With it the player can open their details from the players’ link.' : 'Only the organisers, referees, branch admins and your captain see it. It also opens your details from another phone.', TEL + ` autocomplete="${o ? 'off' : 'tel'}"`)}
     ${pick('n', 'Shirt number', NUMS, taken, 'Number 1 is the goalkeeper. Crossed-out numbers are taken.')}${pick('size', 'Shirt size', SIZES)}${pic('photo', o ? 'Player’s photo' : 'Your photo', o ? 'The face, clear and alone in the picture.' : 'Your face, clear and alone in the picture.')}
     ${tick('agree', o ? 'The player agreed that the name, number and photo appear in the FootFit app, which anyone can open. For a player under 18, a parent agreed too.' : 'I agree that my name, number and photo appear in the FootFit app, which anyone can open. If I am under 18, my parent agrees too.')}
     ${priv()}${save(self ? 'Save changes' : o ? 'Add the player' : 'Register')}${self || adm() || myPlayers().length ? `<button class="btn o w" data-act="cancel">${t('Cancel')}</button>` : ''}</section>`;
@@ -528,6 +531,7 @@ function pTeam(top = '') {
     <section class="rlist"><h2>${t('Players')} <span class="num">${team.players.length} / ${team.max}</span></h2>${team.players.map(row).join('') || `<p class="mute">${t('No players yet.')}</p>`}</section>`;
 }
 function render() {
+  $('header.top').hidden = !!only(); if (only()) LANG = 'en';   // the staff app is in English
   document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
   $('#tt').textContent = t(adm() ? 'Branch admins' : 'Team registration'); $('#lang').textContent = LANG === 'ar' ? 'EN' : 'عربي'; $('#lang').lang = LANG === 'ar' ? 'en' : 'ar';
   const top = $('.nums')?.scrollTop;
@@ -538,7 +542,7 @@ async function load(quiet) {
   if (!quiet) { team = undefined; info = null; edit = null; err = ''; render(); }
   if (!quiet) via = '';
   const i = inv(), a = adm(), h = location.hash;
-  if (!quiet) { sel = fresh = ''; draft = {}; }
+  if (!quiet) { sel = only(); fresh = ''; draft = {}; }
   if (!code() && !i && !a) { down = false; render(); return; }
   try {
     if (i && !via) { const v = await rpc('reg_invited', { p_token: i }) || {}; if (h !== location.hash) return; if (v.code) via = v.code; else { down = false; info = v; render(); return; } }
