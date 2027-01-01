@@ -419,7 +419,7 @@ const AR = {
   'The organisers did not accept this team. Contact them to know why.': 'المنظمين ما قبلوش الفريق. كلمهم عشان تعرف السبب.',
   'This team is on the waiting list: the first 24 places are taken.': 'الفريق في قائمة الانتظار: أول 24 مكان اتملوا.',
   'Write the team name in English letters.': 'اكتب اسم الفريق بحروف إنجليزي.', 'Write your first and last name in English letters.': 'اكتب الاسم الأول والأخير بحروف إنجليزي.', 'Write a correct Egyptian mobile number.': 'اكتب رقم موبايل مصري صحيح.', 'Add your photo.': 'حط صورتك.', 'Choose your shirt number.': 'اختار رقم التيشيرت.',
-  'This picture did not open. Try a JPG or PNG picture.': 'الصورة ما فتحتش. جرّب صورة JPG أو PNG.', 'Another team has this name.': 'فيه فريق تاني بنفس الاسم.', 'This mobile already has a team.': 'الموبايل ده عليه فريق متسجّل قبل كده.', 'Registration is full.': 'التسجيل اكتمل.', 'Someone has just taken this number. Choose another.': 'حد لسه واخد الرقم ده. اختار رقم تاني.', 'The team can’t be changed now.': 'الفريق مش هينفع يتعدّل دلوقتي.', 'Not saved. Try again.': 'ما اتحفظش. جرّب تاني.',
+  'Opening the picture…': 'بنفتح الصورة…', 'This picture did not open. Try a JPG or PNG picture.': 'الصورة ما فتحتش. جرّب صورة JPG أو PNG.', 'Another team has this name.': 'فيه فريق تاني بنفس الاسم.', 'This mobile already has a team.': 'الموبايل ده عليه فريق متسجّل قبل كده.', 'Registration is full.': 'التسجيل اكتمل.', 'Someone has just taken this number. Choose another.': 'حد لسه واخد الرقم ده. اختار رقم تاني.', 'The team can’t be changed now.': 'الفريق مش هينفع يتعدّل دلوقتي.', 'Not saved. Try again.': 'ما اتحفظش. جرّب تاني.',
 };
 const t = s => LANG === 'ar' ? AR[s] || s : s;
 const RED = { closed: 'Registration is closed.', 'name used': 'Another team has this name.', 'phone used': 'This mobile already has a team.', 'not admin': 'This admin link has changed. Ask the organisers for the new one.', 'invite used': 'This link already made a team. Open it again.', 'no invite': 'This link is not correct or was cancelled. Ask your branch admin for a new one.', full: 'Registration is full.', 'team full': 'The team is complete.', 'number taken': 'Someone has just taken this number. Choose another.', locked: 'The team can’t be changed now.', 'not yours': 'The team can’t be changed now.', 'no team': 'This team link is not correct. Ask your captain to send it again.', offline: 'No connection. Check your internet and try again.' };
@@ -573,10 +573,28 @@ function drawCrop(c = $('#crop canvas')) {
   return c;
 }
 const zoomCrop = z => { crop.z = Math.max(1, Math.min(4, z)); $('#crop input').value = crop.z; drawCrop(); };
+// Android and Windows browsers do not open HEIC, the iPhone's own kind of photo. Only then the page loads a decoder (libheif, heif-1.23.7.js, 2 MB).
+let heif = null;
+const loadHeif = () => heif ||= new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = 'heif-1.23.7.js'; s.onerror = () => { heif = null; s.remove(); no(Error('offline')); };
+  s.onload = () => ok(libheif()); document.head.append(s);
+});
+async function openPic(f) {
+  try { return await createImageBitmap(f); } catch (e) {
+    if (!/^ftyp(hei|hev|mif1|msf1)/.test(String.fromCharCode(...new Uint8Array(await f.slice(4, 12).arrayBuffer())))) throw e;
+  }
+  const H = await loadHeif(), all = new H.HeifDecoder().decode(new Uint8Array(await f.arrayBuffer())), im = all.find(x => x.is_primary?.()) || all[0];
+  if (!im) throw Error('empty');
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = im.get_width(); c.height = im.get_height();
+  const d = g.createImageData(c.width, c.height);
+  await new Promise((ok, no) => im.display(d, r => r ? ok() : no(Error('empty'))));
+  g.putImageData(d, 0, 0); all.forEach(x => x.free?.());
+  return c;
+}
 async function openCrop(from) {
   if (from.im) crop = { ...from };
   else {
-    const b = await createImageBitmap(from), k = Math.min(1, 2000 / Math.max(b.width, b.height)), im = document.createElement('canvas');
+    const b = await openPic(from), k = Math.min(1, 2000 / Math.max(b.width, b.height)), im = document.createElement('canvas');
     im.width = Math.max(1, Math.round(b.width * k)); im.height = Math.max(1, Math.round(b.height * k)); im.getContext('2d').drawImage(b, 0, 0, im.width, im.height);
     const q = Math.min(im.width, im.height); crop = { im, x: im.width / 2, y: (im.height - q) / 4 + q / 2, z: 1 };
   }
@@ -645,7 +663,7 @@ function ownJpeg(c, quality) {
 }
 const jpeg = c => { let u; for (const q of [.84, .7, .5, .3]) { u = c.toDataURL('image/jpeg', q); if (!u.startsWith('data:image/jpeg')) u = ownJpeg(c, q); if (u.length <= 190000) break; } return u; };
 async function shrink(file, max) {
-  const im = await createImageBitmap(file), c = document.createElement('canvas'), k = Math.min(1, max / Math.max(im.width, im.height));
+  const im = await openPic(file), c = document.createElement('canvas'), k = Math.min(1, max / Math.max(im.width, im.height));
   c.width = Math.max(1, im.width * k); c.height = Math.max(1, im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
   const png = c.toDataURL('image/png'); if (png.length <= 400000) return png;
   return jpeg(c);
@@ -755,7 +773,8 @@ document.addEventListener('input', e => { const k = e.target.dataset.k; if (k) d
 document.addEventListener('change', async e => {
   if (e.target.dataset.k === 'show') { mine.branch = e.target.value; keep(); render(); return; }
   const k = e.target.dataset.pic, f = k && e.target.files[0]; if (!f) return;
-  try { if (k === 'photo') { await openCrop(f); return; } draft[k] = await shrink(f, 360); err = ''; } catch { err = 'This picture did not open. Try a JPG or PNG picture.'; }
+  const b = e.target.closest('label')?.querySelector('b'), was = b?.textContent, slow = setTimeout(() => { if (b) b.textContent = t('Opening the picture…'); }, 400);
+  try { if (k === 'photo') { await openCrop(f); if (b) b.textContent = was; return; } draft[k] = await shrink(f, 360); err = ''; } catch (x) { err = x.message === 'offline' ? RED.offline : 'This picture did not open. Try a JPG or PNG picture.'; } finally { clearTimeout(slow); }
   render();
 });
 addEventListener('hashchange', () => load());
